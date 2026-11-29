@@ -14,7 +14,7 @@ de domínio, garantida por guards na state machine de `Post` e provada em
 
 ## Como rodar
 
-Requisitos: Ruby 3.4.8, Docker.
+Requisitos: Ruby 3.4.13, Docker.
 
 ```bash
 docker compose up -d          # Postgres (5433)

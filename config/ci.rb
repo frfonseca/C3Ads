@@ -5,6 +5,10 @@ CI.run do
 
   step "Style: Ruby", "bin/rubocop"
 
+  step "Tests: RSpec", "env RAILS_ENV=test bin/rails db:prepare && bundle exec rspec"
+
+  step "Harness: CLAUDE.md com no máximo 100 linhas", "test $(wc -l < CLAUDE.md) -le 100"
+
   step "Security: Gem audit", "bin/bundler-audit"
   step "Security: Importmap vulnerability audit", "bin/importmap audit"
   step "Security: Brakeman code analysis", "bin/brakeman --quiet --no-pager --exit-on-warn --exit-on-error"

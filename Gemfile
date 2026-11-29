@@ -37,8 +37,6 @@ gem "kamal", require: false
 # Add HTTP asset caching/compression and X-Sendfile acceleration to Puma [https://github.com/basecamp/thruster/]
 gem "thruster", require: false
 
-# Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-gem "image_processing", "~> 2.2"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
@@ -66,8 +64,6 @@ gem "json", "~> 2.7"
 
 # --- C3Ads ---
 gem "aasm"                      # state machine de Post e LandingPage
-gem "sidekiq"                   # jobs (substitui solid_queue)
-gem "sidekiq-cron"              # gatilhos recorrentes
 gem "image_processing", "~> 2.2" # libvips: redimensionamento
 gem "ruby_llm", "2.0.0"         # camada de LLM multi-provedor
 gem "rack-attack"               # rate limit nos formulários públicos

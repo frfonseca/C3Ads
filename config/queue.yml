@@ -1,17 +1,22 @@
+# Filas do Solid Queue. Os workers leem as filas na ordem listada: critical
+# antes de default.
 default: &default
   dispatchers:
     - polling_interval: 1
       batch_size: 500
   workers:
-    - queues: "*"
+    - queues: [ critical, default ]
       threads: 3
       processes: <%= ENV.fetch("JOB_CONCURRENCY", 1) %>
+      polling_interval: 0.1
+    # Renderização de vídeo tem worker próprio com 1 thread: ffmpeg satura CPU
+    # e não pode competir com publicação e gatilhos numa VPS de 2 vCPU.
+    - queues: video
+      threads: 1
+      processes: 1
       polling_interval: 1
 
 development:
-  <<: *default
-
-test:
   <<: *default
 
 production:

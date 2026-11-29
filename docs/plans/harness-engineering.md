@@ -305,7 +305,7 @@ conferidos contra o código. Itens já corrigidos marcados com [x].
 
 - [ ] **Produção cai em silêncio no fake**: `Meta::GraphClient.build` / `MarketingClient.build` devolvem o fake quando a conta é `nil` ou desconectada, em qualquer ambiente. Em produção o post pode virar `published` sem ter sido publicado. Em produção, falhar alto; fake só em `development`/`test` ou com `META_FAKE` explícito.
 - [ ] **Invariante de integração passando por vacuidade**: se o código escolher o fake em memória, "o fake Rack não recebeu chamada" passa sempre. Proibir o fake em memória nos specs de integração e ter um controle positivo (um caminho que *deve* chamar o fake Rack).
-- [ ] **Adaptador de jobs contraditório**: `config/application.rb:26` diz `:sidekiq`, `config/environments/production.rb:53` diz `:solid_queue`. Decidir num ADR e ter um spec que confere o adaptador por ambiente.
+- [x] **Adaptador de jobs contraditório** — decidido Solid Queue (2026-11-29), branch `solid-queue`, ADR `docs/decisions/0001-solid-queue.md`. Original:: `config/application.rb:26` diz `:sidekiq`, `config/environments/production.rb:53` diz `:solid_queue`.
 - [ ] **Não há como fazer deploy**: não existe `Dockerfile` nem `bin/docker-entrypoint`; `config/deploy.yml` é o padrão do gerador (IP, registry, `SOLID_QUEUE_IN_PUMA`) sem acessórios de Postgres/Redis.
 - [ ] **Banco de staging acumula migrations de branches descartadas**: o reset só reescreve o git. Staging é descartável → recriar o banco a cada deploy de staging (`db:schema:load` + seeds).
 - [ ] **Smoke "contra staging" no Gate 1 testa outro código**: staging contém branches arbitrárias, não o SHA da `main`. Smoke vai para depois do deploy de produção (com rollback), ou para um deploy efêmero do SHA.
@@ -345,8 +345,8 @@ conferidos contra o código. Itens já corrigidos marcados com [x].
 
 Ordem revisada após a revisão adversarial:
 
-0. **Fase 0 — o agente se verifica localmente**: SessionStart hook (Ruby 3.4.8, bundle, Postgres/Redis, `db:prepare`); `bin/ci` rodando local; hooks do Claude Code (RuboCop no arquivo editado, specs afetados no Stop); CLAUDE.md mínimo com invariantes e link para o log do harness.
-1. **Produção não cai no fake** + decisão do adaptador de jobs (ADR).
+0. **Fase 0 — o agente se verifica localmente**: setup do ambiente de nuvem (Ruby 3.4.8 — `cache.ruby-lang.org` já liberado na rede do ambiente C3Ads; bundle, Postgres/Redis, `db:prepare`); `bin/ci` rodando local; hooks do Claude Code (RuboCop no arquivo editado, specs afetados no Stop); CLAUDE.md mínimo com invariantes e link para o log do harness.
+1. **Produção não cai no fake**. (Adaptador de jobs: Solid Queue, feito.)
 2. **rspec no CI** (rápido em PR e push na `main`), WebMock habilitado, ruleset com `strict` e check de testes.
 3. **Fake da Meta em Rack** como fonte única + primeiro teste de integração do fluxo (outside-in), com controle positivo.
 4. **`spec/invariants/`**: busca exaustiva na state machine, assets privados, cop contra escrita direta de `state`/`approved_*`, `invariants_guard`.
@@ -361,4 +361,3 @@ Ordem revisada após a revisão adversarial:
 - Onde rodar o eval de tom (rotina agendada? qual modelo como juiz?).
 - Quem regrava os cassetes VCR e com quais credenciais.
 - Proteção de `spec/invariants/`: proposta da revisão é o check `invariants_guard` com GitHub Environment de aprovação — confirmar.
-- Adaptador de jobs: Sidekiq ou Solid Queue.

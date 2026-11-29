@@ -345,7 +345,7 @@ conferidos contra o código. Itens já corrigidos marcados com [x].
 
 Ordem revisada após a revisão adversarial:
 
-0. **Fase 0 — o agente se verifica localmente**: setup do ambiente de nuvem (Ruby 3.4.8 — `cache.ruby-lang.org` já liberado na rede do ambiente C3Ads; bundle, Postgres/Redis, `db:prepare`); `bin/ci` rodando local; hooks do Claude Code (RuboCop no arquivo editado, specs afetados no Stop); CLAUDE.md mínimo com invariantes e link para o log do harness.
+0. **Fase 0 — o agente se verifica localmente**: setup do ambiente de nuvem ([x] feito em 2026-11-29: `cache.ruby-lang.org` liberado e setup script salvo no ambiente C3Ads — Ruby de `.ruby-version` via rbenv, bundler, gems, Postgres com usuário `c3ads`; falta confirmar numa sessão nova; bundle, Postgres/Redis, `db:prepare`); `bin/ci` rodando local; hooks do Claude Code (RuboCop no arquivo editado, specs afetados no Stop); CLAUDE.md mínimo com invariantes e link para o log do harness.
 1. **Produção não cai no fake**. (Adaptador de jobs: Solid Queue, feito.)
 2. **rspec no CI** (rápido em PR e push na `main`), WebMock habilitado, ruleset com `strict` e check de testes.
 3. **Fake da Meta em Rack** como fonte única + primeiro teste de integração do fluxo (outside-in), com controle positivo.

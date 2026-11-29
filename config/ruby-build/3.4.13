@@ -1,0 +1,2 @@
+install_package "openssl-3.0.21" "https://github.com/openssl/openssl/releases/download/openssl-3.0.21/openssl-3.0.21.tar.gz#617e29af8e421f46649484a4937e48c685e47f46488167c982f88bc4ec1d522f" openssl --if needs_openssl:1.0.2-3.x.x
+install_package "ruby-3.4.13" "https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.gz#d0d3bf3dd8c224a3c3b7ecd816a0f1b2cbcf4f87b5afcbdbe91d3fef177f351a" enable_shared standard

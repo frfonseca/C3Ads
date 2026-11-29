@@ -8,13 +8,31 @@ default: &default
   password: <%= ENV.fetch("DATABASE_PASSWORD", "c3ads") %>
 
 development:
-  <<: *default
-  database: c3ads_development
+  primary:
+    <<: *default
+    database: c3ads_development
+  queue:
+    <<: *default
+    database: c3ads_development_queue
+    migrations_paths: db/queue_migrate
 
 test:
   <<: *default
   database: c3ads_test
 
 production:
-  <<: *default
-  database: c3ads_production
+  primary:
+    <<: *default
+    database: c3ads_production
+  cache:
+    <<: *default
+    database: c3ads_production_cache
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *default
+    database: c3ads_production_queue
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *default
+    database: c3ads_production_cable
+    migrations_paths: db/cable_migrate

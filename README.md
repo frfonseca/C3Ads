@@ -17,16 +17,16 @@ de domínio, garantida por guards na state machine de `Post` e provada em
 Requisitos: Ruby 3.4.8, Docker.
 
 ```bash
-docker compose up -d          # Postgres (5433) e Redis (6380)
+docker compose up -d          # Postgres (5433)
 bin/rails db:prepare
 bin/rails server              # painel em http://app.lvh.me:3000
-bundle exec sidekiq           # jobs
+bin/jobs                      # jobs (Solid Queue)
 ```
 
 `lvh.me` resolve para 127.0.0.1 com qualquer subdomínio — é assim que se testa
 o roteamento localmente sem mexer em `/etc/hosts`.
 
-As portas 5433/6380 são usadas porque já há um Postgres local na 5432.
+A porta 5433 é usada porque já há um Postgres local na 5432.
 
 ## Sem credenciais? Funciona mesmo assim
 

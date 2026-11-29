@@ -19,8 +19,6 @@ Rails.application.routes.draw do
         end
       end
     end
-
-    mount Sidekiq::Web => "/sidekiq" if defined?(Sidekiq::Web)
   end
 
   # Link curto — vive no domínio raiz, curto de propósito.

@@ -23,7 +23,9 @@ module C3Ads
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 8.1
 
-    config.active_job.queue_adapter = :sidekiq
+    # Solid Queue em todos os ambientes que rodam jobs de verdade: mesma fila em
+    # desenvolvimento e produção, sem Redis. Ver docs/decisions/0001-solid-queue.md.
+    config.active_job.queue_adapter = :solid_queue
     config.time_zone = "America/Sao_Paulo"
     config.i18n.default_locale = :"pt-BR"
 

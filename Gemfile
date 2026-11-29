@@ -66,8 +66,6 @@ gem "json", "~> 2.7"
 
 # --- C3Ads ---
 gem "aasm"                      # state machine de Post e LandingPage
-gem "sidekiq"                   # jobs (substitui solid_queue)
-gem "sidekiq-cron"              # gatilhos recorrentes
 gem "image_processing", "~> 2.2" # libvips: redimensionamento
 gem "ruby_llm", "2.0.0"         # camada de LLM multi-provedor
 gem "rack-attack"               # rate limit nos formulários públicos

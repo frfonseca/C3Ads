@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_09_14_010550) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_28_010000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -157,6 +157,54 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_14_010550) do
     t.index ["project_id"], name: "index_brands_on_project_id", unique: true
   end
 
+  create_table "clip_publish_attempts", force: :cascade do |t|
+    t.bigint "clip_id", null: false
+    t.string "step", null: false
+    t.string "outcome", null: false
+    t.string "upload_id"
+    t.text "request_summary"
+    t.text "response_summary"
+    t.text "error_message"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["clip_id", "step"], name: "index_clip_publish_attempts_on_clip_id_and_step"
+    t.index ["clip_id"], name: "index_clip_publish_attempts_on_clip_id"
+  end
+
+  create_table "clips", force: :cascade do |t|
+    t.bigint "project_id", null: false
+    t.bigint "source_video_id", null: false
+    t.bigint "source_authorization_id", null: false
+    t.bigint "youtube_channel_id"
+    t.bigint "preview_asset_id"
+    t.string "format", null: false
+    t.decimal "start_seconds", precision: 10, scale: 3, null: false
+    t.decimal "end_seconds", precision: 10, scale: 3, null: false
+    t.decimal "duration_seconds", precision: 10, scale: 3, null: false
+    t.string "title"
+    t.text "description"
+    t.text "suggestion_reason"
+    t.string "state", default: "draft", null: false
+    t.datetime "approved_at"
+    t.string "approved_by"
+    t.datetime "scheduled_for"
+    t.datetime "published_at"
+    t.string "youtube_video_id"
+    t.string "youtube_upload_id"
+    t.text "failure_reason"
+    t.jsonb "generation_meta"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["preview_asset_id"], name: "index_clips_on_preview_asset_id"
+    t.index ["project_id", "state"], name: "index_clips_on_project_id_and_state"
+    t.index ["project_id"], name: "index_clips_on_project_id"
+    t.index ["scheduled_for"], name: "index_clips_on_scheduled_for"
+    t.index ["source_authorization_id"], name: "index_clips_on_source_authorization_id"
+    t.index ["source_video_id"], name: "index_clips_on_source_video_id"
+    t.index ["youtube_channel_id"], name: "index_clips_on_youtube_channel_id"
+    t.index ["youtube_video_id"], name: "index_clips_on_youtube_video_id", unique: true, where: "(youtube_video_id IS NOT NULL)"
+  end
+
   create_table "destinations", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "kind", default: "whatsapp", null: false
@@ -179,9 +227,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_14_010550) do
     t.string "provider"
     t.datetime "updated_at", null: false
     t.decimal "usd", precision: 10, scale: 5, default: "0.0"
+    t.bigint "source_video_id"
+    t.bigint "clip_id"
+    t.index ["clip_id"], name: "index_generation_costs_on_clip_id"
     t.index ["post_id"], name: "index_generation_costs_on_post_id"
     t.index ["project_id", "created_at"], name: "index_generation_costs_on_project_id_and_created_at"
     t.index ["project_id"], name: "index_generation_costs_on_project_id"
+    t.index ["source_video_id"], name: "index_generation_costs_on_source_video_id"
   end
 
   create_table "landing_media", force: :cascade do |t|
@@ -355,6 +407,49 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_14_010550) do
     t.index ["slug"], name: "index_short_links_on_slug", unique: true
   end
 
+  create_table "source_authorizations", force: :cascade do |t|
+    t.bigint "project_id", null: false
+    t.string "platform", default: "youtube", null: false
+    t.string "channel_id", null: false
+    t.string "channel_url", null: false
+    t.string "channel_name", null: false
+    t.string "authorized_by", null: false
+    t.datetime "authorized_at", null: false
+    t.datetime "expires_at"
+    t.string "scope", default: "cuts_and_publish", null: false
+    t.text "evidence_note"
+    t.datetime "revoked_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["project_id", "platform", "channel_id"], name: "idx_source_auth_project_platform_channel"
+    t.index ["project_id"], name: "index_source_authorizations_on_project_id"
+  end
+
+  create_table "source_videos", force: :cascade do |t|
+    t.bigint "project_id", null: false
+    t.bigint "source_authorization_id", null: false
+    t.bigint "asset_id"
+    t.string "platform", default: "youtube", null: false
+    t.string "video_id", null: false
+    t.string "video_url", null: false
+    t.string "title"
+    t.string "channel_id", null: false
+    t.string "channel_name", null: false
+    t.decimal "duration_seconds", precision: 10, scale: 3
+    t.integer "width"
+    t.integer "height"
+    t.string "state", default: "pending_download", null: false
+    t.text "failure_reason"
+    t.jsonb "transcript"
+    t.datetime "downloaded_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["asset_id"], name: "index_source_videos_on_asset_id"
+    t.index ["project_id", "video_id"], name: "index_source_videos_on_project_id_and_video_id"
+    t.index ["project_id"], name: "index_source_videos_on_project_id"
+    t.index ["source_authorization_id"], name: "index_source_videos_on_source_authorization_id"
+  end
+
   create_table "system_alerts", force: :cascade do |t|
     t.jsonb "context"
     t.datetime "created_at", null: false
@@ -408,6 +503,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_14_010550) do
     t.index ["post_id"], name: "index_video_renders_on_post_id"
   end
 
+  create_table "youtube_channels", force: :cascade do |t|
+    t.bigint "project_id", null: false
+    t.string "channel_id"
+    t.string "channel_name"
+    t.text "access_token"
+    t.text "refresh_token"
+    t.datetime "token_expires_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["project_id"], name: "index_youtube_channels_on_project_id", unique: true
+  end
+
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "ad_campaigns", "ad_targetings"
@@ -422,10 +529,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_14_010550) do
   add_foreign_key "brands", "assets", column: "logo_asset_id"
   add_foreign_key "brands", "assets", column: "logo_dark_asset_id"
   add_foreign_key "brands", "projects"
+  add_foreign_key "clip_publish_attempts", "clips"
+  add_foreign_key "clips", "assets", column: "preview_asset_id"
+  add_foreign_key "clips", "projects"
+  add_foreign_key "clips", "source_authorizations"
+  add_foreign_key "clips", "source_videos"
+  add_foreign_key "clips", "youtube_channels"
   add_foreign_key "destinations", "landing_pages"
   add_foreign_key "destinations", "posts"
+  add_foreign_key "generation_costs", "clips"
   add_foreign_key "generation_costs", "posts"
   add_foreign_key "generation_costs", "projects"
+  add_foreign_key "generation_costs", "source_videos"
   add_foreign_key "landing_media", "assets"
   add_foreign_key "landing_media", "landing_pages"
   add_foreign_key "landing_pages", "posts"
@@ -446,9 +561,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_14_010550) do
   add_foreign_key "publish_attempts", "posts"
   add_foreign_key "short_links", "destinations"
   add_foreign_key "short_links", "posts"
+  add_foreign_key "source_authorizations", "projects"
+  add_foreign_key "source_videos", "assets"
+  add_foreign_key "source_videos", "projects"
+  add_foreign_key "source_videos", "source_authorizations"
   add_foreign_key "trigger_events", "posts"
   add_foreign_key "trigger_events", "triggers"
   add_foreign_key "triggers", "projects"
   add_foreign_key "video_renders", "assets"
   add_foreign_key "video_renders", "posts"
+  add_foreign_key "youtube_channels", "projects"
 end

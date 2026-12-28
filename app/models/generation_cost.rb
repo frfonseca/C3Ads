@@ -1,6 +1,8 @@
 class GenerationCost < ApplicationRecord
   belongs_to :project
   belongs_to :post, optional: true
+  belongs_to :source_video, optional: true
+  belongs_to :clip, optional: true
 
   scope :this_month, -> { where(created_at: Time.current.beginning_of_month..) }
 

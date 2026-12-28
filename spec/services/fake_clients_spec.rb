@@ -35,4 +35,8 @@ RSpec.describe "clientes em modo fake" do
 
     expect(client.calls.first[:args].first[:status]).to eq("PAUSED")
   end
+
+  it "usa o fake do YouTube quando o canal de cortes não está conectado" do
+    expect(Youtube::Client.build(nil)).to be_a(Youtube::FakeClient)
+  end
 end

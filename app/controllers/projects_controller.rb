@@ -7,6 +7,7 @@ class ProjectsController < AdminController
 
   def show
     @pending_posts = @project.posts.pending_review.order(created_at: :desc)
+    @pending_clips = @project.clips.pending_review.order(created_at: :desc)
   end
 
   def new

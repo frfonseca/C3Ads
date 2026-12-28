@@ -12,6 +12,10 @@ class Project < ApplicationRecord
   has_many :ad_campaigns, dependent: :destroy
   has_many :ad_targetings, dependent: :destroy
   has_many :leads, dependent: :destroy
+  has_many :source_authorizations, dependent: :destroy
+  has_many :source_videos, dependent: :destroy
+  has_many :clips, dependent: :destroy
+  has_one  :youtube_channel, dependent: :destroy
 
   validates :name, presence: true
   validates :kind, inclusion: { in: KINDS }

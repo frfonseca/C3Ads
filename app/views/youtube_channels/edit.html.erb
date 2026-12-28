@@ -1,0 +1,9 @@
+<h1>Canal de cortes</h1>
+<p>Deixe em branco enquanto o canal não existir. O token é gravado criptografado.</p>
+
+<%= form_with model: @channel, url: project_youtube_channel_path(@project), method: :patch do |f| %>
+  <p><%= f.label :channel_name, "Nome" %><br><%= f.text_field :channel_name %></p>
+  <p><%= f.label :channel_id, "Id do canal" %><br><%= f.text_field :channel_id %></p>
+  <p><%= f.label :refresh_token, "Refresh token" %><br><%= f.password_field :refresh_token %></p>
+  <%= f.submit "Salvar" %>
+<% end %>

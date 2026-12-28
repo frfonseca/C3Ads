@@ -1,0 +1,21 @@
+<h1>Autorizar canal de origem</h1>
+
+<%= form_with model: [@project, @authorization] do |f| %>
+  <% if @authorization.errors.any? %>
+    <ul>
+      <% @authorization.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <p><%= f.label :channel_name, "Nome do canal" %><br><%= f.text_field :channel_name %></p>
+  <p><%= f.label :channel_id, "Id do canal" %><br><%= f.text_field :channel_id %></p>
+  <p><%= f.label :channel_url, "URL do canal" %><br><%= f.url_field :channel_url %></p>
+  <p><%= f.label :authorized_by, "Quem autorizou" %><br><%= f.text_field :authorized_by %></p>
+  <p><%= f.label :authorized_at, "Data da autorização" %><br><%= f.datetime_field :authorized_at %></p>
+  <p><%= f.label :expires_at, "Válida até (vazio = sem prazo)" %><br><%= f.datetime_field :expires_at %></p>
+  <p><%= f.label :evidence_note, "Evidência" %><br><%= f.text_area :evidence_note, rows: 4 %></p>
+  <p><%= f.label :evidence, "Arquivo (print, e-mail, contrato)" %><br><%= f.file_field :evidence %></p>
+  <%= f.submit "Registrar autorização" %>
+<% end %>

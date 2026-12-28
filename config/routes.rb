@@ -31,6 +31,18 @@ Rails.application.routes.draw do
           get  :export
         end
       end
+      resources :source_authorizations, only: %i[index new create show] do
+        member { post :revoke }
+      end
+      resources :source_videos, only: %i[index create show]
+      resources :clips, only: %i[index show update] do
+        member do
+          post :approve
+          post :reject
+          get  :export
+        end
+      end
+      resource :youtube_channel, only: %i[show edit update]
     end
 
     mount Sidekiq::Web => "/sidekiq" if defined?(Sidekiq::Web)

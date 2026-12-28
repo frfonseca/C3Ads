@@ -36,6 +36,24 @@
 </section>
 
 <section>
+  <h2>Cortes que falharam</h2>
+  <ul>
+    <% @failed_clips.each do |clip| %>
+      <li><%= link_to "Corte ##{clip.id}", [clip.project, clip] %> — <%= clip.failure_reason %></li>
+    <% end %>
+  </ul>
+</section>
+
+<section>
+  <h2>Downloads que falharam</h2>
+  <ul>
+    <% @failed_source_videos.each do |video| %>
+      <li><%= link_to video.video_id, [video.project, video] %> — <%= video.failure_reason %></li>
+    <% end %>
+  </ul>
+</section>
+
+<section>
   <h2>Custo de LLM neste mês</h2>
   <ul>
     <% @month_costs.each do |project_id, total| %>

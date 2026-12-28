@@ -6,6 +6,12 @@ a venda de um imóvel e uma lavanderia.
 O fluxo é sempre o mesmo: **foto ou evento entra → conteúdo é gerado → é aprovado
 por uma pessoa → publica no Instagram → opcionalmente vira anúncio pago.**
 
+Há uma segunda esteira no mesmo painel: **URL de um canal autorizado → o sistema
+baixa, transcreve, sugere e renderiza o corte → uma pessoa aprova → publica no
+canal de cortes.** Sem autorização ativa daquele canal, nada é baixado. O crédito
+(nome do canal e link do original) não substitui a autorização. Vimeo fica para
+depois.
+
 ## Princípio central
 
 Nada vai ao ar sem revisão humana. Isso não é regra de interface — é invariante
@@ -35,14 +41,20 @@ credencial. A esteira inteira roda e é testável antes de existir conta no
 Instagram ou chave de LLM.
 
 ```bash
-META_FAKE=true LLM_FAKE=true bin/rails server   # força o modo fake
+META_FAKE=true LLM_FAKE=true YOUTUBE_FAKE=true bin/rails server   # força o modo fake
 ```
+
+No modo fake do YouTube, registre a autorização com o `channel_id` igual a
+`YOUTUBE_FAKE_CHANNEL_ID`. Sem canal de cortes, a publicação usa o cliente fake
+e a exportação manual.
 
 ## Estrutura
 
 | Caminho | O que é |
 |---|---|
 | `app/models/post.rb` | State machine e a invariante de aprovação |
+| `app/models/clip.rb` | Corte de YouTube, com a mesma invariante e o crédito obrigatório |
+| `app/models/source_authorization.rb` | Canal que autorizou download e publicação de cortes |
 | `app/models/asset.rb` | Biblioteca do projeto; `visibility` controla exposição pública |
 | `app/models/brand.rb` | Identidade visual e verbal, aplicada automaticamente |
 | `app/services/meta/` | Publicação e anúncios, com fakes |

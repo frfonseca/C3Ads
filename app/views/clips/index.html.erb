@@ -1,0 +1,18 @@
+<h1>Cortes — <%= @project.name %></h1>
+
+<nav>
+  <%= link_to "Todos", project_clips_path(@project) %> ·
+  <%= link_to "Aguardando aprovação", project_clips_path(@project, state: "pending_review") %> ·
+  <%= link_to "Agendados", project_clips_path(@project, state: "scheduled") %> ·
+  <%= link_to "Publicados", project_clips_path(@project, state: "published") %>
+</nav>
+
+<ul>
+  <% @clips.each do |clip| %>
+    <li>
+      <span data-state="<%= clip.state %>"><%= clip.state %></span>
+      <%= link_to clip.title.presence || "Corte ##{clip.id}", [@project, clip] %>
+      <small><%= clip.format %></small>
+    </li>
+  <% end %>
+</ul>

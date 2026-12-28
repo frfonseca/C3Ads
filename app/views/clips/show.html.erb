@@ -1,0 +1,44 @@
+<h1><%= @clip.title.presence || "Corte ##{@clip.id}" %> <small>(<%= @clip.state %>)</small></h1>
+<p><%= @clip.format %> · <%= @clip.start_seconds %>s–<%= @clip.end_seconds %>s · <%= @clip.duration_seconds %>s</p>
+<p>Motivo da sugestão: <%= @clip.suggestion_reason %></p>
+<p>Origem: <%= @clip.source_channel_name %> · <%= @clip.original_video_url %></p>
+
+<% if @clip.preview_ready? %>
+  <video controls style="max-width: <%= @clip.short? ? '320px' : '640px' %>; width: 100%;"
+         src="<%= url_for(@clip.preview_asset.file) %>"></video>
+<% else %>
+  <p>Prévia ainda não está pronta. A aprovação espera o arquivo já cortado.</p>
+<% end %>
+
+<section>
+  <h2>Título e descrição</h2>
+  <p>O crédito pode ser reescrito. O nome do canal e o link do vídeo original precisam continuar na descrição.</p>
+  <%= form_with model: [@project, @clip] do |f| %>
+    <% if @clip.errors.any? %>
+      <ul>
+        <% @clip.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    <% end %>
+    <p><%= f.label :title, "Título" %><br><%= f.text_field :title, style: "width: 100%;" %></p>
+    <p><%= f.label :description, "Descrição" %><br><%= f.text_area :description, rows: 8, style: "width: 100%;" %></p>
+    <%= f.submit "Salvar edição" %>
+  <% end %>
+</section>
+
+<section>
+  <h2>Decisão</h2>
+  <% if @clip.pending_review? %>
+    <%= form_with url: approve_project_clip_path(@project, @clip), method: :post do |f| %>
+      <%= label_tag :scheduled_for, "Agendar para (deixe vazio para decidir depois)" %>
+      <%= datetime_field_tag :scheduled_for, @clip.scheduled_for %>
+      <%= f.submit "Aprovar" %>
+    <% end %>
+    <%= button_to "Rejeitar", reject_project_clip_path(@project, @clip), method: :post %>
+  <% else %>
+    <p>Estado atual: <strong><%= @clip.state %></strong></p>
+  <% end %>
+
+  <%= link_to "Exportar para publicar manualmente", export_project_clip_path(@project, @clip) %>
+</section>

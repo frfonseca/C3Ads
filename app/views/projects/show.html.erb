@@ -1,8 +1,21 @@
 <h1><%= @project.name %></h1>
 <p><%= @project.description %></p>
+<p>
+  <%= link_to "Publicações", project_posts_path(@project) %> ·
+  <%= link_to "Autorizações", project_source_authorizations_path(@project) %> ·
+  <%= link_to "Vídeos de origem", project_source_videos_path(@project) %> ·
+  <%= link_to "Cortes", project_clips_path(@project) %> ·
+  <%= link_to "Canal de cortes", project_youtube_channel_path(@project) %>
+</p>
 <h2>Aguardando aprovação (<%= @pending_posts.size %>)</h2>
 <ul>
   <% @pending_posts.each do |post| %>
     <li><%= link_to post.caption&.truncate(60) || "Post ##{post.id}", [@project, post] %></li>
+  <% end %>
+</ul>
+<h2>Cortes aguardando aprovação (<%= @pending_clips.size %>)</h2>
+<ul>
+  <% @pending_clips.each do |clip| %>
+    <li><%= link_to clip.title.presence || "Corte ##{clip.id}", [@project, clip] %></li>
   <% end %>
 </ul>

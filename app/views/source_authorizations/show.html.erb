@@ -1,0 +1,17 @@
+<h1><%= @authorization.channel_name %></h1>
+<p>Canal <%= @authorization.channel_id %> · <%= @authorization.platform %></p>
+<p><%= @authorization.channel_url %></p>
+<p>Autorizado por <%= @authorization.authorized_by %> em <%= l @authorization.authorized_at %></p>
+<p>
+  <% if @authorization.expires_at %>
+    Válida até <%= l @authorization.expires_at %>
+  <% else %>
+    Sem prazo
+  <% end %>
+  · <%= @authorization.active? ? "ativa" : "inativa" %>
+</p>
+<p><%= simple_format @authorization.evidence_note %></p>
+
+<% if @authorization.active? %>
+  <%= button_to "Revogar", revoke_project_source_authorization_path(@project, @authorization), method: :post %>
+<% end %>

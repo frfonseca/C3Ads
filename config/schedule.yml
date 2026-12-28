@@ -18,3 +18,8 @@ evaluate_triggers:
   cron: "0 * * * *"
   class: EvaluateTriggersJob
   description: "Avalia gatilhos de clima e agenda — cria posts para aprovação"
+
+dispatch_scheduled_clips:
+  cron: "*/5 * * * *"
+  class: DispatchScheduledClipsJob
+  description: "Publica cortes agendados com aprovação registrada e autorização ativa"

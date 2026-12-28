@@ -1,0 +1,17 @@
+<h1>Vídeos de origem — <%= @project.name %></h1>
+<p>Cole a URL ou o id de um vídeo de um canal já autorizado. O arquivo não é enviado pela pessoa.</p>
+
+<%= form_with url: project_source_videos_path(@project), method: :post do |f| %>
+  <%= text_field_tag :url, nil, placeholder: "https://www.youtube.com/watch?v=…", style: "width: 100%;" %>
+  <%= f.submit "Pedir vídeo" %>
+<% end %>
+
+<ul>
+  <% @source_videos.each do |video| %>
+    <li>
+      <span data-state="<%= video.state %>"><%= video.state %></span>
+      <%= link_to video.title.presence || video.video_id, [@project, video] %>
+      <small><%= video.channel_name %></small>
+    </li>
+  <% end %>
+</ul>

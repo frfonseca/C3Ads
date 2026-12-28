@@ -1,0 +1,8 @@
+<h1>Canal de cortes — <%= @project.name %></h1>
+<% if @channel.persisted? && @channel.channel_id.present? %>
+  <p><%= @channel.channel_name %> (<%= @channel.channel_id %>)</p>
+  <p><%= @channel.connected? ? "OAuth conectado" : "Sem OAuth — publicação usa o cliente fake e a exportação manual" %></p>
+<% else %>
+  <p>O canal de cortes ainda não existe. A esteira segue até aprovação; publique pelo zip.</p>
+<% end %>
+<%= link_to "Editar", edit_project_youtube_channel_path(@project) %>

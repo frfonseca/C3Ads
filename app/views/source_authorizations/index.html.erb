@@ -1,0 +1,13 @@
+<h1>Autorizações — <%= @project.name %></h1>
+<p>Nenhum vídeo é baixado sem autorização ativa do canal de origem. O crédito não substitui este registro.</p>
+
+<ul>
+  <% @authorizations.each do |authorization| %>
+    <li>
+      <%= link_to authorization.channel_name, [@project, authorization] %>
+      <small><%= authorization.channel_id %> · <%= authorization.active? ? "ativa" : "inativa" %></small>
+    </li>
+  <% end %>
+</ul>
+
+<%= link_to "Nova autorização", new_project_source_authorization_path(@project) %>

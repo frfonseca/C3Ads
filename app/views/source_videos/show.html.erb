@@ -1,0 +1,17 @@
+<h1><%= @source_video.title.presence || @source_video.video_id %></h1>
+<p>Estado: <strong><%= @source_video.state %></strong></p>
+<p>Canal: <%= @source_video.channel_name %> (<%= @source_video.channel_id %>)</p>
+<p><%= @source_video.original_url %></p>
+<% if @source_video.failure_reason.present? %>
+  <p><%= @source_video.failure_reason %></p>
+<% end %>
+
+<h2>Cortes</h2>
+<ul>
+  <% @clips.each do |clip| %>
+    <li>
+      <%= link_to clip.title.presence || "Corte ##{clip.id}", [@project, clip] %>
+      <small><%= clip.format %> · <%= clip.state %></small>
+    </li>
+  <% end %>
+</ul>
